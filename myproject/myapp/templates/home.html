@@ -1,0 +1,196 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<header class="relative bg-gradient-to-r from-yellow-300 via-orange-300 to-pink-300 pt-6 pb-32 overflow-hidden">
+    <nav class="flex justify-between items-center px-6 md:px-12 mb-10">
+        <div class="text-2xl font-black text-blue-900 tracking-tighter flex items-center gap-2">
+            <span>🚲</span> Abigo
+        </div>
+        <div class="hidden md:flex gap-6 text-sm font-semibold text-gray-800">
+            <a href="#" class="hover:text-white transition">Shop</a>
+            <a href="#" class="hover:text-white transition">Our Story</a>
+            <a href="#" class="hover:text-white transition">Contact</a>
+        </div>
+        <div class="relative">
+            <span class="bg-orange-500 text-white text-xs rounded-full px-2 py-0.5 absolute -top-2 -right-2">3</span>
+            <button class="font-bold">Cart 🛒</button>
+        </div>
+    </nav>
+
+    <div class="text-center max-w-3xl mx-auto px-4 relative z-10">
+        <h1 class="text-5xl md:text-7xl font-black text-white drop-shadow-md mb-4 leading-tight">
+            Ride Into <br/> <span class="text-blue-600">Adventure!</span>
+        </h1>
+        <p class="text-white text-lg md:text-xl font-medium mb-8 drop-shadow-sm">
+            Premium bicycles and playful toys that inspire joy, creativity, and endless exploration for kids everywhere.
+        </p>
+        <button class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full shadow-lg transform hover:-translate-y-1 transition duration-300">
+            Shop Now
+        </button>
+    </div>
+<div class="absolute top-20 left-10 w-24 h-24 bg-yellow-100 rounded-full opacity-30 blur-xl"></div>
+<div class="absolute bottom-40 right-10 w-32 h-32 bg-pink-400 rounded-full opacity-40 blur-xl"></div>
+
+<div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none">
+    <svg class="relative block w-full h-[80px] md:h-[120px] rotate-180" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="fill-white"></path>
+    </svg>
+</div>
+</header>
+
+<section class="py-16 px-6 max-w-7xl mx-auto text-center">
+    <h2 class="text-4xl font-black text-gray-900 mb-2">Our Collection</h2>
+    <p class="text-gray-500 mb-12">Discover premium bicycles and playful toys crafted for safety and adventure.</p>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+        {% for product in products %}
+        <div class="bg-white rounded-3xl p-4 shadow-xl border border-gray-100 hover:shadow-2xl transition duration-300 flex flex-col">
+            <div class="relative h-48 mb-4 rounded-2xl overflow-hidden bg-gray-50">
+                <img src="{{ product.image }}" alt="{{ product.name }}" class="w-full h-full object-cover">
+                <button class="absolute top-2 right-2 bg-white p-2 rounded-full shadow-sm hover:text-red-500">♡</button>
+            </div>
+            <div class="text-left flex-grow">
+                <h3 class="font-bold text-lg text-gray-900 leading-tight mb-1">{{ product.name }}</h3>
+                <p class="text-blue-600 font-bold text-xl">${{ product.price }}</p>
+            </div>
+            <button class="mt-4 w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 rounded-full transition">
+                Add to Cart
+            </button>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="mt-12">
+        <button class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-10 rounded-full shadow-md">
+            View All Products
+        </button>
+    </div>
+</section>
+
+<section class="py-16 bg-white relative overflow-hidden">
+    <div class="text-center mb-16">
+        <h2 class="text-4xl font-black text-gray-900">Our Story</h2>
+        <p class="text-gray-500">A journey of passion, craftsmanship, and endless playfulness.</p>
+    </div>
+
+    <div class="max-w-4xl mx-auto relative px-6">
+        <div class="absolute left-6 md:left-1/2 top-0 bottom-0 w-1 bg-gray-200 transform md:-translate-x-1/2"></div>
+
+        {% for event in timeline %}
+        <div class="relative z-10 flex flex-col md:flex-row items-center justify-between mb-12 w-full">
+            <div class="order-2 md:order-1 w-full md:w-5/12 {% if forloop.counter|divisibleby:2 %}md:text-left{% else %}md:text-right{% endif %} pl-12 md:pl-0 pr-0 md:pr-10">
+                {% if not forloop.counter|divisibleby:2 %}
+                    <h3 class="text-3xl font-black text-blue-600">{{ event.year }}</h3>
+                    <h4 class="font-bold text-xl text-gray-800">{{ event.title }}</h4>
+                    <p class="text-gray-500 text-sm">{{ event.desc }}</p>
+                {% endif %}
+            </div>
+
+            <div class="order-1 md:order-2 absolute left-0 md:left-1/2 transform md:-translate-x-1/2 flex items-center justify-center w-12 h-12 rounded-full {{ event.color }} text-white font-bold text-xl border-4 border-white shadow-lg">
+                {{ event.icon }}
+            </div>
+
+            <div class="order-3 w-full md:w-5/12 pl-12 md:pl-10 {% if not forloop.counter|divisibleby:2 %}hidden md:block{% endif %}">
+                {% if forloop.counter|divisibleby:2 %}
+                    <h3 class="text-3xl font-black text-blue-600">{{ event.year }}</h3>
+                    <h4 class="font-bold text-xl text-gray-800">{{ event.title }}</h4>
+                    <p class="text-gray-500 text-sm">{{ event.desc }}</p>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="max-w-6xl mx-auto mt-12 grid grid-cols-2 md:grid-cols-4 gap-6 px-6">
+        {% for stat in stats %}
+        <div class="bg-blue-50 rounded-2xl p-6 text-center">
+            <h3 class="text-3xl font-black text-blue-600">{{ stat.number }}</h3>
+            <p class="text-gray-600 font-semibold text-sm">{{ stat.label }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="py-16 bg-gradient-to-b from-pink-50 to-white text-center">
+    <h2 class="text-4xl font-black text-gray-900 mb-2">What Parents Say</h2>
+    <p class="text-gray-500 mb-10">Real stories from happy families.</p>
+
+    <div class="max-w-3xl mx-auto bg-white rounded-3xl p-8 shadow-xl flex flex-col md:flex-row items-center gap-8 relative">
+        <button class="absolute left-2 md:-left-6 top-1/2 transform -translate-y-1/2 bg-white rounded-full p-2 shadow-md hover:bg-gray-100"><</button>
+        <img src="https://placehold.co/150x150" alt="Parent" class="w-32 h-32 rounded-xl object-cover">
+        <div class="text-left">
+            <div class="text-yellow-400 text-lg mb-2">★★★★★</div>
+            <p class="text-gray-600 italic mb-4">"My kids absolutely love the new bike! It's sturdy, safe, and looks fantastic. Shipping was super fast too!"</p>
+            <h5 class="font-bold text-gray-900">Sarah Johnson</h5>
+            <span class="text-xs text-gray-400">Parent</span>
+        </div>
+        <button class="absolute right-2 md:-right-6 top-1/2 transform -translate-y-1/2 bg-white rounded-full p-2 shadow-md hover:bg-gray-100">></button>
+    </div>
+    
+    <div class="flex justify-center gap-8 mt-12 flex-wrap">
+        <div class="bg-white px-8 py-4 rounded-xl shadow-sm border border-gray-100">
+            <span class="block text-2xl font-bold text-purple-600">50,000+</span>
+            <span class="text-xs text-gray-500">Plan Adventures</span>
+        </div>
+        <div class="bg-white px-8 py-4 rounded-xl shadow-sm border border-gray-100">
+            <span class="block text-2xl font-bold text-purple-600">98%</span>
+            <span class="text-xs text-gray-500">5 Star Reviews</span>
+        </div>
+    </div>
+</section>
+
+<footer class="bg-gray-900 text-white relative">
+    <div class="bg-gradient-to-r from-purple-600 via-pink-500 to-pink-600 py-16 px-6 text-center rounded-t-[3rem] relative -top-6 mx-0 md:mx-0 shadow-2xl">
+        <div class="bg-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 text-purple-600 text-2xl shadow-lg">✉</div>
+        <h2 class="text-3xl md:text-4xl font-bold mb-2">Join Our Adventure Club!</h2>
+        <p class="text-white/90 mb-8 max-w-lg mx-auto">Get exclusive deals, new product launches, and fun tips to make every ride unforgettable.</p>
+        
+        <form class="max-w-md mx-auto flex gap-2 bg-white/20 p-2 rounded-full backdrop-blur-sm">
+            <input type="email" placeholder="Enter your email address" class="bg-transparent flex-grow px-4 py-2 text-white placeholder-white/70 focus:outline-none" required>
+            <button class="bg-white text-purple-600 font-bold px-6 py-2 rounded-full hover:bg-gray-100 transition">Subscribe</button>
+        </form>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 pt-0 pb-12 grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+            <div class="text-2xl font-black mb-4 flex items-center gap-2"><span>🚲</span> Abigo</div>
+            <p class="text-gray-400 text-sm mb-4">Creating memories through play. Premium service and digital joy for kids worldwide.</p>
+            <p class="text-gray-400 text-sm">📍 123 Adventure Rd, City</p>
+            <p class="text-gray-400 text-sm">📞 (555) 123-4567</p>
+        </div>
+        
+        <div>
+            <h4 class="font-bold mb-4">Shop</h4>
+            <ul class="text-gray-400 text-sm space-y-2">
+                <li><a href="#" class="hover:text-white">Bicycles</a></li>
+                <li><a href="#" class="hover:text-white">Toys</a></li>
+                <li><a href="#" class="hover:text-white">Accessories</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h4 class="font-bold mb-4">Company</h4>
+            <ul class="text-gray-400 text-sm space-y-2">
+                <li><a href="#" class="hover:text-white">Our Story</a></li>
+                <li><a href="#" class="hover:text-white">Careers</a></li>
+                <li><a href="#" class="hover:text-white">Contact</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h4 class="font-bold mb-4">Support</h4>
+            <ul class="text-gray-400 text-sm space-y-2">
+                <li><a href="#" class="hover:text-white">Help Center</a></li>
+                <li><a href="#" class="hover:text-white">Safety Guide</a></li>
+                <li><a href="#" class="hover:text-white">Returns</a></li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="border-t border-gray-800 text-center py-6 text-gray-500 text-xs">
+        &copy; 2026 Abigo Kids. All rights reserved. Designed with Python & Django
+    </div>
+</footer>
+
+{% endblock %}
